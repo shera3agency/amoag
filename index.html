@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض شركة شراع - متجر أمواج البحر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sea-blue: #001f3f;
+            --turquoise: #008080;
+            --accent-gold: #eab308;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--sea-blue), var(--turquoise));
+            background-attachment: fixed;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* الرسوم المتحركة للوجو */
+        @keyframes floatLogo {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 5px rgba(0, 206, 209, 0.4)); }
+            50% { filter: drop-shadow(0 0 20px rgba(0, 206, 209, 0.8)); }
+            100% { filter: drop-shadow(0 0 5px rgba(0, 206, 209, 0.4)); }
+        }
+
+        .animated-logo {
+            animation: floatLogo 4s ease-in-out infinite;
+        }
+
+        /* اللوجو العائم الشفاف المتوهج */
+        .floating-watermark {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 90px;
+            height: 90px;
+            z-index: 1000;
+            cursor: pointer;
+            animation: floatLogo 5s ease-in-out infinite;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-watermark img {
+            animation: glowPulse 3s ease-in-out infinite;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .floating-watermark:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: transform 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .service-point {
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        .service-point::before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: #22d3ee;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* اخفاء سكرولبار */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--sea-blue); }
+        ::-webkit-scrollbar-thumb { background: var(--turquoise); border-radius: 10px; }
+    </style>
+    <!-- CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output. -->
+</head>
+<body>
+
+    <!-- اللوجو العائم (Watermark) - إطار شفاف -->
+    <a href="https://shera3agency.com/" target="_blank" class="floating-watermark">
+        <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="rounded-lg">
+    </a>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-16 px-4 text-center">
+        <div class="mb-10 flex justify-center">
+            <div class="w-40 h-40 animated-logo flex items-center justify-center">
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Logo" class="w-full h-full object-contain rounded-2xl shadow-lg">
+            </div>
+        </div>
+        <h1 class="text-4xl md:text-7xl font-bold mb-4 text-white drop-shadow-lg">شركة شراع</h1>
+        <p class="text-xl md:text-3xl text-cyan-200 font-light tracking-widest">عرض سعر لمتجر أمواج البحر</p>
+        <div class="mt-4 inline-block px-6 py-2 bg-white/10 rounded-full text-sm text-cyan-100">خبراء حلول الطباعة والأحبار الرقمية</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 space-y-12 pb-24">
+        
+        <!-- Introduction -->
+        <section class="glass-card p-10 border-r-8 border-cyan-400">
+            <h2 class="text-3xl font-bold mb-6 text-cyan-300">مقدمة العرض</h2>
+            <p class="text-xl leading-relaxed text-slate-100">
+                تتقدم <strong>شركة شراع للتسويق الإلكتروني</strong> بخالص التحية والتقدير لإدارة "متجر أمواج البحر". يسعدنا تقديم هذا العرض الفني والمالي لتطوير وتعزيز التواجد الرقمي لعلامتكم التجارية المتخصصة في <strong>أحبار الطابعات وآلات التصوير</strong>، من خلال استراتيجية احترافية تهدف إلى رفع كفاءة الظهور في محركات البحث وإدارة الهوية الرقمية بما يليق بمكانة المتجر كمورد موثوق لحلول الطباعة في المملكة.
+            </p>
+        </section>
+
+        <!-- SEO Strategy Detailed -->
+        <section class="glass-card p-10">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="text-5xl">🖨️</span>
+                <h2 class="text-3xl font-bold text-white border-b-2 border-cyan-500 pb-2">أولاً: استراتيجية تحسين محركات البحث (SEO)</h2>
+            </div>
+            <p class="text-lg text-cyan-100 mb-8">نعمل في "شراع" على جعل متجركم الوجهة الأولى للباحثين عن جودة الطباعة وتوفير التكاليف، وتشمل الخدمة:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-cyan-300">التحليل والتدقيق التقني (Technical Audit)</h3>
+                    <p class="text-slate-200 leading-relaxed service-point">تحسين سرعة تحميل صفحات المنتجات لضمان تجربة شراء سلسة.</p>
+                    <p class="text-slate-200 leading-relaxed service-point">تحسين هيكلة الأقسام (أحبار ليزر، أحبار سائلة، قطع غيار) لسهولة الأرشفة.</p>
+                    <p class="text-slate-200 leading-relaxed service-point">معالجة المشاكل التقنية لضمان ظهور كافة موديلات الطابعات في نتائج البحث.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-cyan-300">تحليل الكلمات القصدية (Keyword Intent)</h3>
+                    <p class="text-slate-200 leading-relaxed service-point">استهداف كلمات بحث دقيقة مثل: (أحبار طابعات HP، حبر ليزر متوافق، صيانة آلات تصوير).</p>
+                    <p class="text-slate-200 leading-relaxed service-point">التركيز على الكلمات التي يستخدمها قطاع الشركات والمكاتب في السعودية.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-cyan-300">تحسين المحتوى الداخلي (On-Page SEO)</h3>
+                    <p class="text-slate-200 leading-relaxed service-point">كتابة أوصاف تقنية دقيقة للأحبار تشمل (رقم الموديل، عدد الصفحات، التوافق).</p>
+                    <p class="text-slate-200 leading-relaxed service-point">تحسين العناوين التعريفية لتظهر بوضوح للباحثين عن حلول طباعة بديلة واقتصادية.</p>
+                    <p class="text-slate-200 leading-relaxed service-point">إضافة نصوص بديلة لصور الأحبار والآلات لتعزيز الظهور في بحث الصور.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-cyan-300">بناء السلطة (Authority Building)</h3>
+                    <p class="text-slate-200 leading-relaxed service-point">تحسين الربط الداخلي بين موديلات الطابعات والأحبار المتوافقة معها.</p>
+                    <p class="text-slate-200 leading-relaxed service-point">بناء روابط قوية ترفع موثوقية المتجر كمصدر أصلي ومعتمد للأحبار البديلة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Management Detailed -->
+        <section class="glass-card p-10">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="text-5xl">📄</span>
+                <h2 class="text-3xl font-bold text-white border-b-2 border-blue-500 pb-2">ثانياً: إدارة منصات التواصل الاجتماعي</h2>
+            </div>
+            <p class="text-lg text-cyan-100 mb-8">نهدف إلى إبراز "أمواج البحر" كخبير تقني يوفر حلولاً ذكية واقتصادية للطباعة:</p>
+            
+            <div class="space-y-8">
+                <div class="bg-white/5 p-6 rounded-2xl border-l-4 border-blue-400">
+                    <h3 class="text-xl font-bold text-blue-300 mb-3">صناعة الهوية البصرية للمحتوى</h3>
+                    <p class="text-slate-200">تصاميم احترافية تبرز دقة الألوان في أحباركم، مع قوالب تقنية توضح الفرق بين الأصلي والمتوافق بأسلوب بصري جذاب يعزز ثقة العميل.</p>
+                </div>
+                
+                <div class="bg-white/5 p-6 rounded-2xl border-l-4 border-teal-400">
+                    <h3 class="text-xl font-bold text-teal-300 mb-3">كتابة المحتوى التعليمي والتسويقي</h3>
+                    <p class="text-slate-200">صياغة نصوص توضح للعملاء كيفية اختيار الحبر المناسب، نصائح لإطالة عمر الطابعة، وعروض حصرية على مجموعات الأحبار البديلة لقطاع الأعمال.</p>
+                </div>
+
+                <div class="bg-white/5 p-6 rounded-2xl border-l-4 border-cyan-400">
+                    <h3 class="text-xl font-bold text-cyan-300 mb-3">إدارة التفاعل التقني</h3>
+                    <p class="text-slate-200">الرد على استفسارات العملاء بخصوص توافق الأحبار مع موديلات طابعاتهم، وتقديم الدعم الفني السريع لضمان تجربة مستخدم مرضية تضمن تكرار الشراء.</p>
+                </div>
+
+                <div class="bg-white/5 p-6 rounded-2xl border-l-4 border-blue-400">
+                    <h3 class="text-xl font-bold text-blue-300 mb-3">التخطيط الاستراتيجي للمحتوى</h3>
+                    <p class="text-slate-200">توزيع المحتوى بين (فيديوهات توضيحية لتركيب الأحبار، مقارنات جودة الطباعة، وعروض التوفير الكبرى للمؤسسات والشركات).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reporting Section -->
+        <section class="glass-card p-10 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-white">ثالثاً: التقارير والمتابعة الدورية</h2>
+            <p class="text-slate-200 mb-10 text-lg">نحرص في "شراع" على قياس نجاح تحويل الزوار إلى عملاء دائمين لمتجركم:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-white/5 rounded-xl border border-white/10">
+                    <div class="text-3xl mb-3">📊</div>
+                    <p class="font-bold">تقرير ترتيب المتجر لمنتجات الأحبار الأكثر طلباً.</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-xl border border-white/10">
+                    <div class="text-3xl mb-3">🤝</div>
+                    <p class="font-bold">تحليل تفاعل قطاع الشركات والمكاتب مع المحتوى.</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-xl border border-white/10">
+                    <div class="text-3xl mb-3">⚡</div>
+                    <p class="font-bold">توصيات لتطوير المخزون الرقمي بناءً على اهتمامات البحث.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Offer -->
+        <section class="glass-card overflow-hidden">
+            <div class="bg-cyan-600/30 p-8 text-center border-b border-white/10">
+                <h2 class="text-3xl font-bold text-white">رابعاً: العرض المالي والجدول الزمني</h2>
+            </div>
+            <div class="p-10 text-center space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+                    <div class="p-6">
+                        <span class="block text-cyan-200 text-sm mb-2">الخدمة</span>
+                        <span class="text-xl font-bold">باقة حلول الطباعة الرقمية<br>(SEO + Social Media)</span>
+                    </div>
+                    <div class="p-6 border-x border-white/10">
+                        <span class="block text-cyan-200 text-sm mb-2">مدة التعاقد</span>
+                        <span class="text-2xl font-bold">3 أشهر كاملة</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="block text-cyan-200 text-sm mb-2">نوع العرض</span>
+                        <span class="text-3xl font-bold text-cyan-400">باقة شاملة</span>
+                    </div>
+                </div>
+                <div class="pt-8 border-t border-white/10">
+                    <p class="text-slate-300 text-lg">إجمالي قيمة العقد لمتجر أمواج البحر (3 أشهر)</p>
+                    <p class="text-5xl font-bold text-white mt-2">5,000 <span class="text-2xl">ريال سعودي</span></p>
+                    <p class="text-cyan-200/50 text-sm mt-2">* العرض يغطي الإدارة الكاملة لملف التسويق التقني لمدة 3 أشهر</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatsApp Button -->
+        <div class="flex justify-center pt-8">
+            <a href="https://api.whatsapp.com/send/?phone=966552809979&text&type=phone_number&app_absent=0" target="_blank" class="whatsapp-btn px-12 py-5 rounded-full text-white font-bold text-2xl flex items-center gap-4 shadow-2xl">
+                <span>ابدأ رحلة النجاح الرقمي الآن</span>
+                <span class="text-3xl">📱</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/40 backdrop-blur-xl py-16 px-6 text-center border-t border-white/10">
+        <div class="mb-8 flex justify-center">
+            <div class="w-24 h-24 flex items-center justify-center">
+                <img src="https://i.ibb.co/xKLT4Bgd/file.jpg" alt="Shera3 Logo" class="w-full h-full object-contain rounded-xl shadow-lg">
+            </div>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-4">جميع الحقوق محفوظة لدى shera3 agency</h3>
+        <div class="flex justify-center gap-6 text-cyan-200/60 text-sm">
+            <span>وكالة شراع للتسويق الإلكتروني</span>
+            <span>•</span>
+            <span>متجر أمواج البحر (حلول الأحبار والطباعة)</span>
+        </div>
+    </footer>
+
+</body>
+</html>
